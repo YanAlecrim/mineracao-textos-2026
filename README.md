@@ -10,6 +10,77 @@ O projeto da disciplina, **Voz do Cliente**, usa 132 mil avaliações reais de c
 
 Enunciado completo, critérios e pesos: [`projeto/enunciado.md`](projeto/enunciado.md).
 
+## Projeto do grupo · Voz do Cliente
+
+Projeto final de Mineração de Textos (pós-graduação em Ciência de Dados) sobre avaliações de clientes da B2W (dataset B2W-Reviews01).
+
+**Grupo:** Alexandre Vaz · Igor Costa · Vanessa Gomes · Yan Igor
+
+### Perguntas
+
+1. Dá para prever, pelo texto, se o cliente recomenda o produto?
+2. Do que reclamam os clientes que não recomendam?
+
+### Amostra
+
+- Base original: 132.373 avaliações; 3.275 vazias e 2.374 duplicadas removidas antes do sorteio.
+- Amostra: **30.000 avaliações**, sorteadas com a **semente 21**.
+- Treino e teste: 22.500 e 7.500 avaliações, estratificados pela classe.
+
+### Pré-processamento
+
+- `normalizar()`: minúsculas, remoção de URLs, letras repetidas ("ruimmm" → "ruim"), "nao" → "não", "vc", "q" e "pq" por extenso.
+- `preprocessar()`: lematização com spaCy (`pt_core_news_sm`), só tokens alfabéticos e filtro de stopwords.
+- Stopwords: NLTK + `produto`, `americanas`, `americana`, `ter`, `ser`, `estar`, `haver`, `ir`, `pra`, **mantendo** `não`, `nem`, `sem` e `mas`.
+  - O NLTK lista os verbos auxiliares conjugados ("tem", "foi"); como o texto é lematizado antes do filtro, os infinitivos precisavam entrar na lista.
+- Vocabulário: de 55.997 para 17.573 palavras distintas.
+
+### Classificação (recomenda × não recomenda)
+
+| Modelo | Acurácia | F1 "não recomenda" | F1 macro |
+| --- | --- | --- | --- |
+| Baseline (sempre "recomenda") | 0,741 | 0,000 | 0,425 |
+| Regressão Logística + TF-IDF | **0,904** | **0,831** | **0,882** |
+| Regressão Logística + embeddings | 0,881 | 0,801 | 0,858 |
+
+- TF-IDF: `min_df = 3`, unigramas e bigramas, ajustado só no treino.
+- Embeddings: `paraphrase-multilingual-MiniLM-L12-v2` (384 dimensões).
+- Matriz de confusão do TF-IDF no teste (limiar 0,5): 1.777 / 169 / 553 / 5.001.
+
+#### Análise de erro
+
+Lemos 40 erros (20 de cada tipo). 16 vêm da base, não do modelo: 10 rótulos contraditórios e 6 avaliações fora do escopo. Aplicando essas correções no teste, sem retreinar, os erros caem de 722 para 706 (matriz: 1.783 / 161 / 545 / 5.005, em 7.494 avaliações). As correções ainda são propostas: não foram aplicadas ao CSV.
+
+### Agrupamento das 7.707 avaliações negativas
+
+#### K-Means sobre embeddings
+
+Silhouette de K = 3 a 10: 0,131 · **0,134** · 0,095 · 0,078 · 0,073 · 0,076 · 0,063 · 0,067. Escolhemos **K = 4**.
+
+| Grupo | Avaliações | Tema |
+| --- | --- | --- |
+| G2 | 3.143 | Atraso e rastreamento da entrega |
+| G3 | 2.869 | Qualidade de produtos físicos |
+| G1 | 1.334 | Eletrônicos que falham |
+| G0 | 361 | Pedido cancelado ou não recebido |
+
+#### LDA (K = 4)
+
+| Tópico | Avaliações | Tema | Responsável |
+| --- | --- | --- | --- |
+| T3 | 2.229 | Atendimento e contato com a loja | Loja |
+| T0 | 2.050 | Qualidade e funcionamento | Produto |
+| T2 | 1.983 | Defeito em aparelhos e celulares | Produto |
+| T1 | 1.445 | Entrega não recebida ou atrasada | Loja |
+
+- Loja × produto: 3.674 reclamações da loja e 4.033 do produto.
+- Escolha de K pelo mapa do pyLDAvis (K = 3, 4, 5 e 6): com 4, o tópico novo (contato com a loja) fica separado dos demais; com 5 e 6, os círculos novos se sobrepõem.
+- Tabela cruzada: 2.793 das 3.143 avaliações do G2 caem em tópicos da loja; 765 das 1.334 do G1 caem em defeito de aparelhos.
+
+### Como rodar
+
+Abra [`notebooks/Projeto_Final.ipynb`](notebooks/Projeto_Final.ipynb) no Google Colab ([abrir no Colab](https://colab.research.google.com/github/YanAlecrim/mineracao-textos-2026/blob/main/notebooks/Projeto_Final.ipynb)) e execute em ordem. As flags `EXECUTAR_AGRUPAMENTO` e `EXECUTAR_MAPAS` ligam as etapas mais lentas (agrupamento, pyLDAvis e UMAP).
+
 ## Notebooks
 
 | Semana | Notebook | Conteúdo | Etapa do projeto |
