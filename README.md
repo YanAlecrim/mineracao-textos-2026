@@ -77,12 +77,12 @@ Silhouette de K = 3 a 10: 0,131 · **0,134** · 0,095 · 0,078 · 0,073 · 0,076
 - Escolha de K pelo mapa do pyLDAvis (K = 3, 4, 5 e 6): com 4, o tópico novo (contato com a loja) fica separado dos demais; com 5 e 6, os círculos novos se sobrepõem.
 - Tabela cruzada: 2.793 das 3.143 avaliações do G2 caem em tópicos da loja; 765 das 1.334 do G1 caem em defeito de aparelhos.
 
-##### Dados corrigidos
+### Dados corrigidos
 
 - [`dados/amostra_30000_semente21_corrigida.csv`](dados/amostra_30000_semente21_corrigida.csv): a amostra do grupo (30.000, semente 21) com as 16 correções aplicadas. São 29.994 avaliações: 10 rótulos corrigidos e 6 avaliações fora do escopo removidas. As colunas `recommend_original` e `correcao` mostram o que mudou, e `indice_amostra` é a posição da linha na amostra original.
 - [`dados/correcoes_40_erros.csv`](dados/correcoes_40_erros.csv): uma linha por correção, com o texto, a ação e a categoria do erro.
 
-## Como rodar
+### Como rodar
 
 Abra [`notebooks/Projeto_Final.ipynb`](notebooks/Projeto_Final.ipynb) no Google Colab ([abrir no Colab](https://colab.research.google.com/github/YanAlecrim/mineracao-textos-2026/blob/main/notebooks/Projeto_Final.ipynb)) e execute em ordem. As flags `EXECUTAR_AGRUPAMENTO` e `EXECUTAR_MAPAS` ligam as etapas mais lentas (agrupamento, pyLDAvis e UMAP).
 
