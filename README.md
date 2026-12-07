@@ -82,6 +82,10 @@ Silhouette de K = 3 a 10: 0,131 · **0,134** · 0,095 · 0,078 · 0,073 · 0,076
 - [`dados/amostra_30000_semente21_corrigida.csv`](dados/amostra_30000_semente21_corrigida.csv): a amostra do grupo (30.000, semente 21) com as 16 correções aplicadas. São 29.994 avaliações: 10 rótulos corrigidos e 6 avaliações fora do escopo removidas. As colunas `recommend_original` e `correcao` mostram o que mudou, e `indice_amostra` é a posição da linha na amostra original.
 - [`dados/correcoes_40_erros.csv`](dados/correcoes_40_erros.csv): uma linha por correção, com o texto, a ação e a categoria do erro.
 
+### Apresentação
+
+- [`apresentacao/Voz do Cliente - Apresentacao.pptx`](apresentacao/Voz%20do%20Cliente%20-%20Apresentacao.pptx): slides da apresentação final (9 slides).
+
 ### Como rodar
 
 Abra [`notebooks/Projeto_Final.ipynb`](notebooks/Projeto_Final.ipynb) no Google Colab ([abrir no Colab](https://colab.research.google.com/github/YanAlecrim/mineracao-textos-2026/blob/main/notebooks/Projeto_Final.ipynb)) e execute em ordem. As flags `EXECUTAR_AGRUPAMENTO` e `EXECUTAR_MAPAS` ligam as etapas mais lentas (agrupamento, pyLDAvis e UMAP).
